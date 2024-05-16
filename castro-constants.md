@@ -1,4 +1,11 @@
 
+Currently, the constants defined by `castro` are related to function keys and how `Astrolog` works with them.
+
+## Function keys
+
+| constant   | value | note |
+| ---------- | ----- | ---- |
+|   FK_NKEY  |   12  | number of function keys
 
 ### System key codes
 
