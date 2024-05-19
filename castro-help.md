@@ -1,11 +1,19 @@
 ```
 $ castro -h
 Usage: castro [-h] [several-options] [-o outfile] infile+
-    infile may be '-' for stdin.
     if outfile not specified, it is derived from infile.
     -o outfile      allowed if exactly one infile, '-' is stdout
     --mapname=mapname     Map file name is <mapname>.map.
                             Default is derived from first infile.
+    --helpername=name     File name is <name>.helper.castro
+                            Default is derived from map name.
+    -O level        Optimization leve, -O0 is no optimization.
+    --astrolog version      Astrolog version to target.
+                            For example "760" or "770".
+    --addrsort      In "*.map", "*.def" sort by addr, else by name.
+    --anonymous     no dates/versions in output files (golden test files)
+    --version       version
+    -h      output this message
     --Ewarn=ename   Make the specified error a warning.
                     Multiple uses is additive.
                     Can do no-ename to turn warning to error.
@@ -13,8 +21,9 @@ Usage: castro [-h] [several-options] [-o outfile] infile+
                     Use --Ewarn=none for no errors as warnings.
                     Order is important when using all/none.
                     Use --Ewarn=junk for a list.
-                    Default: func-castro var-rsv inner-quote const-ambig.
-    --formatoutput=opt1,... # comma separated list of:
+                    Default: func-castro var-rsv inner-quote const-ambig switch-base.
+    The remaining options are for debug.
+    --formatoutput=opt1,... # (for debug) comma separated list of:
             min             - no extra/blank lines
             qflip           - quote flip default inner/outer
             bslash          - split into new-line/backslash lines
@@ -26,17 +35,14 @@ Usage: castro [-h] [several-options] [-o outfile] infile+
         Default is no options; switch/macro/run on a single line
         which is compatible with all Astrolog versions.
         "min"/"qflip" usable with any Astrolog version.
-    --anonymous     no dates/versions in output files (for test golden)
-    --version       version
-    -h      output this message
 
     The following options are primarily for debug. --gui is also fun to see
     and may provide insight. It shows how the program is parsed. Only uses
     the first file and does not generate any compilation output files.
     --gui           show AST in GUI
-    --console       show the AST in the console
+    --console       show the tokens and AST in the console
     --test  output prefix parse data
-    -v      output more info
+    -v      output debug info, each use increases the output
 
 Errors that can be made warnings
     func-unk     unknown function
@@ -44,7 +50,7 @@ Errors that can be made warnings
     func-castro  function used internally for code generation
     var-rsv      assign variable to reserved area
     array-oob    array index out of bounds
-    octal-const  octal constant
     inner-quote  inner quote in string stripped
     const-ambig  constant id is ambiguous
+    switch-base  switch base adjusted to after function keys
 ```
