@@ -7,7 +7,10 @@ Usage: castro [-h] [several-options] [-o outfile] infile+
                             Default is derived from first infile.
     --helpername=name     File name is <name>.helper.castro
                             Default is derived from map name.
-    -O level        Optimization leve, -O0 is no optimization.
+    --nohelperload  Do not put '-i file1 -i file2...' in helper.
+    -O level        Optimization level, default -O3.
+                    -O2 constant folding, simplify boolean expr.
+                    -O0 no optimization. -O3 reorders +/- operands.
     --astrolog version      Astrolog version to target.
                             For example "760" or "770".
     --addrsort      In "*.map", "*.def" sort by addr, else by name.
