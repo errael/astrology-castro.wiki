@@ -9,28 +9,35 @@ Currently, the constants defined by `castro` are related to function keys and ho
 
 ### System key codes
 
-The `~XQ` `AstroExpression` hook uses the `z` variable for the keycode for what was entered. The following constantns corresond to the function keys.
+The `~XQ` and `~WQ` `AstroExpression` hook uses the `z` variable for the keycode
+for what was entered. The following functions corresond to the function keys.
+**Note**: the values returned by these functions are constant on any given
+`astrolog` version on a particular system. But the values differ between systems
+and versions. Using these functions hides the difference.
 
 Note, these constants are 0 based but the function keys start at one.<br>
-**The key code for F1 is `FK_F0_KC + 1`; for F7 it is `FK_F0_KC + 7`**.
+**The key code for F1 is `FK_F0_KC() + 1`; for F7 it is `FK_F0_KC() + 7`**.
 
-| constant   | keycode | note |
-| ---------- | ----------- | ---- |
-|   FK_F0_KC | 200  | unmodified function key
-| S_FK_F0_KC | 212  | Shift function key
-| C_FK_F0_KC | 224  | Control function key
-| A_FK_F0_KC | 236  | Alt function key (Shift-Control on some systems)
+| function   | note |
+| ---------- | ---- |
+|   FK_F0_KC() | unmodified function key
+| S_FK_F0_KC() | Shift function key
+| C_FK_F0_KC() | Control function key
+| A_FK_F0_KC() | Alt function key (Shift-Control on some systems)
 
 
-see ~XQ at [AstroExpressions](https://www.astrolog.org/ftp/astrolog.htm#express).
+see ~WQ and ~XQ at
+[AstroExpressions](https://www.astrolog.org/ftp/astrolog.htm#express).
 
-This example invokes `dispatch_shift_fk` when a shifted function key is entered. Note that if the key is consumed, meaning there is no further processing for it, do something like `z = -1` in the handler.
+This example invokes `dispatch_shift_fk` when a shifted function key is entered.
+Note that if the key is consumed, meaning there is no further processing for it,
+do something like `z = -1` in the handler.
 
 ```
 run {
     // register the keypress hook.
     ~XQ {
-        if(z > S_FK_F0_KC & z <= S_FK_F0_KC + 12)
+        if(z > S_FK_F0_KC() && z <= S_FK_F0_KC() + FK_NKEY)
             Switch(dispatch_shift_fk);
     }
 }

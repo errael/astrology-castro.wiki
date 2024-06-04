@@ -1,5 +1,8 @@
 ```
 $ castro -h
+
+castro 1.0.0 (Astrolog 7.70)
+
 Usage: castro [-h] [several-options] [-o outfile] infile+
     if outfile not specified, it is derived from infile.
     -o outfile      allowed if exactly one infile, '-' is stdout
@@ -8,9 +11,10 @@ Usage: castro [-h] [several-options] [-o outfile] infile+
     --helpername=name     File name is <name>.helper.castro
                             Default is derived from map name.
     --nohelperload  Do not put '-i file1 -i file2...' in helper.
-    -O level        Optimization level, default -O3.
+    -O level        Optimization level, default -O4.
                     -O2 constant folding, simplify boolean expr.
                     -O0 no optimization. -O3 reorders +/- operands.
+                    -O4 '&&' and '||' expressions.
     --astrolog version      Astrolog version to target.
                             For example "760" or "770".
     --addrsort      In "*.map", "*.def" sort by addr, else by name.
